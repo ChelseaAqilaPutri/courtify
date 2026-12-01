@@ -1,0 +1,5075 @@
+/* =========================================
+   COURTIFY - LOGIN PAGE
+========================================= */
+
+/* Warna utama aplikasi */
+:root {
+    --navy: #142C45;
+    --teal: #168C85;
+    --mint: #A7E8DF;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+}
+
+/* Pengaturan dasar semua elemen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #F4F6F8;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* =========================================
+   LAYOUT LOGIN
+========================================= */
+/* Mengatur perbandingan area kiri dan kanan */
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 45% 55%;
+}
+
+/* =========================================
+   BAGIAN KIRI - INTRO
+========================================= */
+
+.login-intro {
+    background: var(--navy);
+    color: var(--white);
+    padding: 35px 9%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Logo COURTIFY */
+/* Ukuran dan posisi logo COURTIFY */
+.intro-logo img {
+    display: block;
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Mengatur posisi konten agar sejajar dengan logo */
+.intro-content {
+    width: 100%;
+    max-width: 520px;
+    margin: 40px 0;
+}
+
+.intro-label {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.intro-content h1 {
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.intro-tagline {
+    color: var(--mint);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.intro-description {
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+
+/* Ilustrasi lapangan */
+.court-box {
+    width: 100%;
+    height: 190px;
+    margin-top: 40px;
+    padding: 20px;
+
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.court-field {
+    height: 100%;
+    border: 2px solid var(--teal);
+    position: relative;
+}
+
+/* Garis tengah lapangan */
+.court-field::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 2px solid var(--teal);
+}
+
+.court-middle-line {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    border-top: 2px solid var(--teal);
+}
+
+/* Lingkaran tengah lapangan */
+.court-circle {
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Bola sebagai dekorasi */
+.court-ball {
+    width: 11px;
+    height: 11px;
+    background: var(--mint);
+    border-radius: 50%;
+
+    position: absolute;
+    top: 30%;
+    right: 20%;
+}
+
+/* Copyright bagian kiri */
+.intro-footer {
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+/* =========================================
+   BAGIAN KANAN - LOGIN FORM
+========================================= */
+
+.login-section {
+    background: var(--white);
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-label {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.login-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   INPUT FORM
+========================================= */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Tampilan saat input dipilih */
+.input-group input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(22, 140, 133, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #94A3B8;
+}
+
+/* ========== Icon mata ===========
+
+/* Input password dengan ikon mata */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #647589;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.toggle-password:hover {
+    color: #168C85;
+}
+
+
+/* =========================================
+   TOMBOL LOGIN
+========================================= */
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--teal);
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.login-button:hover {
+    background: #11766F;
+}
+
+.register-link {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Copyright bagian kanan */
+.login-footer {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-top: 50px;
+}
+
+
+/* =========================================
+    Pesan Error dan Sukses
+========================================= */
+
+/* Pesan ketika username atau password tidak sesuai */
+.error-message {
+    display: block;
+    margin-top: 6px;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+/* Pesan ketika pengguna berhasil logout */
+.success-message {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #b7e4d5;
+    border-radius: 8px;
+    background-color: #edf9f4;
+    color: #247a59;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET DAN HP
+========================================= */
+
+@media (max-width: 850px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        min-height: 490px;
+        padding: 30px;
+    }
+
+    .intro-content {
+        margin: 45px auto;
+    }
+
+    .court-box {
+        max-width: 460px;
+        height: 150px;
+    }
+
+    .login-section {
+        padding: 50px 25px;
+    }
+}
+
+/* Penyesuaian untuk layar HP */
+@media (max-width: 480px) {
+
+    .intro-content h1 {
+        font-size: 32px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+    }
+
+    .login-heading h2 {
+        font-size: 23px;
+    }
+}
+
+
+
+/* ===================================  ADMIN  ============================================
+
+/* ==========================================
+   ADMIN DASHBOARD COURTIFY
+========================================== */
+
+/* Pengaturan dasar halaman admin */
+.admin-body {
+    margin: 0;
+    background: #f4f7f8;
+    color: #253548;
+    font-family: Arial, sans-serif;
+}
+
+/* Membagi tampilan menjadi sidebar dan konten */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR ADMIN
+========================================== */
+
+/* Tampilan sidebar navigasi */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    width: 250px;
+    min-width: 250px;
+    background: #142C45;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+    box-sizing: border-box;
+}
+
+/* Identitas dan logo COURTIFY */
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.admin-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.admin-brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.admin-brand span {
+    display: block;
+    margin-top: 4px;
+    color: #A7E8DF;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Informasi akun admin */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Avatar berupa huruf pertama nama admin */
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #168C85;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.profile-info span {
+    display: block;
+    margin-top: 5px;
+    color: #A7E8DF;
+    font-size: 11px;
+}
+
+/* Daftar navigasi sidebar */
+.admin-navigation {
+    padding-top: 28px;
+}
+
+.nav-heading {
+    margin: 0 8px 15px;
+    color: #9AABBA;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* Setiap item menu sidebar */
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    color: #DCE5ED;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Nomor pada setiap menu */
+.nav-number {
+    color: #8FA4B6;
+    font-size: 10px;
+}
+
+/* Menandai menu yang sedang aktif */
+.admin-nav-link.active {
+    background: #168C85;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.admin-nav-link.active .nav-number {
+    color: #ffffff;
+}
+
+/* Tombol dan informasi di bawah sidebar */
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-logout {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+}
+
+.admin-logout:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.admin-sidebar-footer p {
+    margin-top: 20px;
+    color: #9AABBA;
+    font-size: 10px;
+}
+
+/* ==========================================
+   KONTEN DASHBOARD
+========================================== */
+
+/* Area utama halaman admin */
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 38px;
+    margin-left: 250px;
+    box-sizing: border-box;
+}
+
+/* Kontainer konten dashboard */
+.admin-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header dashboard */
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.dashboard-label {
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.admin-topbar h1 {
+    margin: 9px 0;
+    color: #142C45;
+    font-size: 30px;
+}
+
+.admin-topbar p {
+    margin: 0;
+    color: #778696;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Informasi tanggal di bagian header */
+.dashboard-date {
+    padding: 13px 18px;
+    background: #ffffff;
+    border: 1px solid #E5EBEF;
+    border-radius: 9px;
+    text-align: right;
+}
+
+.dashboard-date span {
+    display: block;
+    margin-bottom: 5px;
+    color: #778696;
+    font-size: 11px;
+}
+
+.dashboard-date strong {
+    color: #142C45;
+    font-size: 14px;
+}
+
+/* ==========================================
+   KARTU STATISTIK
+========================================== */
+
+/* Mengatur posisi empat kartu statistik */
+.admin-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+/* Tampilan setiap kartu statistik */
+.stat-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul dan ikon pada kartu */
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #718092;
+    font-size: 12px;
+}
+
+/* Ikon singkat kartu statistik */
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Angka utama pada kartu statistik */
+.stat-card h2 {
+    margin: 21px 0 7px;
+    color: #142C45;
+    font-size: 29px;
+}
+
+.stat-card p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* ==========================================
+   PANEL SAMBUTAN
+========================================== */
+
+.admin-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    min-height: 190px;
+    padding: 35px;
+    overflow: hidden;
+    background: #142C45;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.welcome-content {
+    max-width: 570px;
+}
+
+.welcome-label {
+    color: #A7E8DF;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-content h2 {
+    margin: 13px 0;
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.welcome-content p {
+    margin: 0;
+    color: #D0DBE5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Dekorasi nama COURTIFY */
+.welcome-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(167,232,223,0.8);
+}
+
+.welcome-decoration span {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.welcome-decoration small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Tampilan untuk layar tablet */
+@media (max-width: 1000px) {
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tampilan untuk layar ponsel */
+@media (max-width: 650px) {
+    .admin-sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 12px;
+    }
+
+    .admin-main {
+        padding: 22px 15px;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ==========================================
+   HALAMAN KELOLA LAPANGAN ADMIN
+========================================== */
+
+/* Ringkasan jumlah lapangan */
+.court-summary {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.court-summary > div {
+    flex: 1;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8edf0;
+    border-radius: 12px;
+}
+
+.court-summary span {
+    color: #778696;
+    font-size: 12px;
+}
+
+.court-summary h2 {
+    margin: 12px 0 0;
+    color: #142c45;
+    font-size: 27px;
+}
+
+/* Panel tabel lapangan */
+.court-table-section {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e8edf0;
+    border-radius: 12px;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.table-heading h2 {
+    margin: 0 0 7px;
+    color: #142c45;
+    font-size: 18px;
+}
+
+.table-heading p {
+    margin: 0;
+    color: #8995a2;
+    font-size: 12px;
+}
+
+/* Membuat tabel dapat digulir pada layar kecil */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tampilan tabel */
+.court-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.court-table th {
+    padding: 15px 12px;
+    background: #f4f7f8;
+    color: #68798b;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.court-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #edf0f2;
+    color: #4f6173;
+    font-size: 12px;
+}
+
+.court-table td strong {
+    color: #142c45;
+}
+
+/* Label status lapangan */
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-active {
+    background: #e6f6ef;
+    color: #27845c;
+}
+
+.status-inactive {
+    background: #fcebec;
+    color: #c34b51;
+}
+
+/* Pesan ketika tabel masih kosong */
+.empty-data {
+    padding: 30px !important;
+    color: #8995a2 !important;
+    text-align: center;
+}
+
+
+
+/* ========================================
+   PAGINATION PREMIUM - COURTIFY
+======================================== */
+
+.table-pagination {
+    margin-top: 24px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #F8FBFC, #F1F7F7);
+    border: 1px solid #E1EBED;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(20, 44, 69, 0.05);
+    color: #778696;
+}
+
+/* Sembunyikan layout pagination mobile bawaan */
+.table-pagination nav > div:first-child {
+    display: none !important;
+}
+
+/* Layout pagination desktop */
+.table-pagination nav > div:last-child {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Informasi jumlah data */
+.table-pagination nav > div:last-child > div:first-child {
+    display: flex;
+    align-items: center;
+}
+
+.table-pagination p {
+    margin: 0;
+    color: #647589;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Area nomor halaman */
+.table-pagination nav > div:last-child > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Tombol nomor dan navigasi */
+.table-pagination nav a,
+.table-pagination nav span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Link pagination */
+.table-pagination nav a {
+    color: #168C85;
+    text-decoration: none;
+    padding: 8px 11px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.table-pagination nav a:hover {
+    background: #DDF2EF;
+    color: #11766F;
+}
+
+/* Halaman aktif */
+.table-pagination [aria-current="page"] span {
+    background: #168C85 !important;
+    color: white !important;
+    border: 1px solid #168C85;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 7px rgba(22, 140, 133, 0.2);
+}
+
+/* Halaman tidak aktif */
+.table-pagination nav span:not([aria-current]) {
+    color: #8995A2;
+}
+
+/* Ikon panah */
+.table-pagination svg {
+    width: 17px !important;
+    height: 17px !important;
+    max-width: 17px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .table-pagination {
+        padding: 15px;
+    }
+
+    .table-pagination nav > div:last-child {
+        justify-content: center;
+    }
+}
+
+
+/* Penyesuaian ukuran pada layar kecil */
+@media (max-width: 650px) {
+    .court-summary {
+        flex-direction: column;
+    }
+
+    .court-table-section {
+        padding: 15px;
+    }
+}
+
+
+/* ==========================================
+   FORM TAMBAH LAPANGAN
+========================================== */
+
+/* Tombol utama untuk menyimpan atau menambahkan data */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #168C85;
+    border: 1px solid #168C85;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #11766F;
+}
+
+/* Tombol sekunder untuk kembali atau membatalkan */
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid #DCE4E9;
+    border-radius: 8px;
+    color: #142C45;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Panel form */
+.court-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Kartu yang membungkus setiap bagian form */
+.form-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul dan deskripsi bagian form */
+.form-section-heading {
+    margin-bottom: 25px;
+}
+
+.form-section-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.form-section-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Susunan input dalam dua kolom */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Kelompok label dan input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #253548;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Tampilan input dan dropdown */
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #253548;
+    font-family: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+/* Efek ketika input sedang dipilih */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #168C85;
+    box-shadow: 0 0 0 3px rgba(22,140,133,0.10);
+}
+
+/* Input yang menggunakan satu baris penuh */
+.form-full {
+    grid-column: 1 / -1;
+}
+
+/* Keterangan kecil di bawah input */
+.form-hint {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+/* Tampilan kolom harga dengan awalan Rp */
+.price-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.price-input span {
+    padding: 12px;
+    background: #F4F7F8;
+    color: #68798B;
+    font-size: 12px;
+}
+
+.price-input input {
+    border: none;
+    border-radius: 0;
+}
+
+/* Menghilangkan efek border ganda pada input harga */
+.price-input input:focus {
+    box-shadow: none;
+}
+
+/* Keterangan aturan tarif */
+.tariff-information {
+    margin-top: 24px;
+    padding: 13px 15px;
+    border-radius: 7px;
+    background: #EAF6F5;
+    color: #256D68;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Bagian tombol di bawah form */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* Pesan kesalahan input */
+.error-message {
+    color: #DC3545;
+    font-size: 11px;
+}
+
+/* Penyesuaian form pada layar kecil */
+@media (max-width: 650px) {
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================
+   AKSI TABEL LAPANGAN
+========================================== */
+
+/* Menyusun tombol edit dan hapus dalam satu baris */
+.table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.table-actions form {
+    margin: 0;
+}
+
+/* Menyamakan ukuran tombol aksi */
+.table-actions .btn-edit,
+.table-actions .btn-delete {
+    min-width: 55px;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+/* Menjaga isi tabel sejajar secara vertikal */
+.court-table th,
+.court-table td {
+    vertical-align: middle;
+}
+
+.court-table th:last-child,
+.court-table td:last-child {
+    min-width: 150px;
+    text-align: center;
+}
+
+
+/* Tombol edit */
+.btn-edit {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #EAF6F5;
+    border-radius: 6px;
+    color: #168C85;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Tombol hapus, batalkan booking */
+.btn-delete {
+    padding: 13px 18px;
+    background: #FCEBEC;
+    border: none;
+    border-radius: 6px;
+    color: #C34B51;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Pesan error pada halaman */
+.error-alert {
+    margin-bottom: 20px;
+    padding: 15px 18px;
+    border: 1px solid #F2C6C9;
+    border-radius: 8px;
+    background: #FFF2F2;
+    color: #B33A43;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.error-alert ul {
+    margin-bottom: 0;
+}
+
+/* Foto lapangan pada halaman edit */
+.current-court-image {
+    width: 220px;
+    max-width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #E8EDF0;
+}
+
+
+/* Mengatur posisi tombol di bagian header halaman */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* Menjaga ukuran tombol tetap proporsional */
+.header-actions .btn-primary,
+.header-actions .btn-secondary {
+    min-height: 44px;
+    padding: 12px 20px;
+    white-space: nowrap;
+}
+
+/* Label kategori yang masih digunakan oleh lapangan */
+.category-used {
+    display: inline-block;
+    padding: 7px 10px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    color: #68798b;
+    font-size: 10px;
+}
+
+/* Menyesuaikan tombol pada layar kecil */
+@media (max-width: 650px) {
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+
+
+/* ==========================================
+   HALAMAN PENGELOLAAN TARIF
+========================================== */
+
+/* Memberikan lebar agar empat kategori tarif mudah dibaca */
+.tariff-table {
+    min-width: 1050px;
+}
+
+/* Memberikan jarak pada isi tabel tarif */
+.tariff-table th,
+.tariff-table td {
+    padding: 16px 12px;
+}
+
+/* Menjaga angka harga tetap dalam satu baris */
+.tariff-table td {
+    white-space: nowrap;
+}
+
+/* Menyesuaikan tombol edit tarif */
+.tariff-table .btn-edit {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Memastikan tabel bisa digeser pada layar kecil */
+@media (max-width: 650px) {
+    .tariff-table {
+        min-width: 1050px;
+    }
+}
+
+
+
+/* ==========================================
+   HALAMAN KELOLA PENGGUNA
+========================================== */
+
+/* Susunan empat kartu statistik pengguna */
+.user-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+/* Tampilan kartu statistik */
+.user-summary > div {
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e8edf0;
+    border-radius: 12px;
+}
+
+.user-summary span {
+    color: #778696;
+    font-size: 12px;
+}
+
+.user-summary h2 {
+    margin-top: 12px;
+    color: #142c45;
+    font-size: 26px;
+}
+
+/* Label role pengguna */
+.role-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Warna khusus akun penyewa */
+.role-penyewa {
+    background: #eaf6f5;
+    color: #168c85;
+}
+
+/* Warna khusus akun petugas */
+.role-petugas {
+    background: #fff3df;
+    color: #a86a13;
+}
+
+/* Warna khusus akun admin */
+.role-admin {
+    background: #e9edf8;
+    color: #405a9a;
+}
+
+/* Lebar minimum tabel agar tidak berdesakan */
+.user-table {
+    min-width: 850px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 900px) {
+    .user-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .user-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   LAPORAN PENDAPATAN ADMIN
+========================================== */
+
+/* Kartu filter tanggal */
+.report-filter-card {
+    margin-bottom: 20px;
+    padding: 23px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+.report-filter-heading {
+    margin-bottom: 20px;
+}
+
+.report-filter-heading h2 {
+    margin: 0 0 7px;
+    color: #142C45;
+    font-size: 17px;
+}
+
+.report-filter-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+}
+
+.report-date-fields {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.report-date-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.report-date-group label {
+    color: #253548;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.report-date-group input {
+    min-height: 43px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #253548;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.report-date-fields .btn-primary,
+.report-date-fields .btn-secondary {
+    min-height: 43px;
+    padding: 11px 18px;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* Informasi periode laporan */
+.report-period {
+    margin: 0 0 18px;
+    color: #778696;
+    font-size: 12px;
+}
+
+.report-period strong {
+    color: #142C45;
+}
+
+/* ==========================================
+   KARTU RINGKASAN PENDAPATAN
+========================================== */
+
+/* Susunan empat kartu pendapatan */
+.revenue-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+/* Tampilan setiap kartu */
+.revenue-card {
+    position: relative;
+    min-height: 145px;
+    padding: 22px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 11px;
+}
+
+.revenue-card > span:first-child {
+    color: #778696;
+    font-size: 11px;
+}
+
+.revenue-card h2 {
+    margin: 17px 0 7px;
+    color: #142C45;
+    font-size: 27px;
+}
+
+.revenue-card p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Kartu utama total pendapatan */
+.revenue-main-card {
+    background: #142C45;
+    border-color: #142C45;
+}
+
+.revenue-main-card > span:first-child,
+.revenue-main-card p {
+    color: #C6D8E6;
+}
+
+.revenue-main-card h2 {
+    color: #A7E8DF;
+    font-size: 23px;
+}
+
+.revenue-card-icon {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   PANEL GRAFIK DAN TRANSAKSI
+========================================== */
+
+.report-panel {
+    margin-bottom: 23px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul masing-masing panel */
+.report-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.report-panel-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.report-panel-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   GRAFIK PENDAPATAN PER LAPANGAN
+========================================== */
+
+.revenue-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.revenue-chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Informasi nama lapangan dan pendapatan */
+.revenue-chart-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.revenue-chart-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.revenue-chart-info strong {
+    color: #253548;
+    font-size: 12px;
+}
+
+.revenue-chart-info small {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+/* Latar belakang batang grafik */
+.revenue-bar-background {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #EEF2F4;
+}
+
+/* Batang pendapatan */
+.revenue-bar {
+    height: 100%;
+    min-width: 0;
+    border-radius: 20px;
+    background: #168C85;
+    transition: width 0.3s ease;
+}
+
+/* Informasi jumlah transaksi */
+.revenue-booking-count {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+/* Jumlah transaksi pada judul panel */
+.report-total-label {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   TABEL RINCIAN PENDAPATAN
+========================================== */
+
+.report-table {
+    min-width: 1050px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 15px 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Status transaksi pada laporan */
+.report-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.report-paid {
+    background: #EAF6F5;
+    color: #168C85;
+}
+
+.report-completed {
+    background: #E7EDF8;
+    color: #405A9A;
+}
+
+/* Catatan pada bagian akhir laporan */
+.report-note {
+    margin-top: 5px;
+    padding: 16px 18px;
+    border: 1px solid #E4ECEF;
+    border-radius: 9px;
+    background: #F7F9FA;
+    color: #778696;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.report-note strong {
+    color: #253548;
+}
+
+/* ==========================================
+   RESPONSIVE LAPORAN
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .revenue-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .revenue-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .report-date-fields {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .report-date-group {
+        min-width: 0;
+    }
+
+    .report-date-group input,
+    .report-date-fields .btn-primary,
+    .report-date-fields .btn-secondary {
+        width: 100%;
+    }
+
+    .report-panel {
+        padding: 17px;
+    }
+
+    .report-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .revenue-chart-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+
+/* ==========================================
+   AUDIT LOG ADMIN
+========================================== */
+
+/* Susunan kartu ringkasan audit */
+.audit-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+/* Kartu ringkasan */
+.audit-summary-card {
+    padding: 23px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 11px;
+}
+
+.audit-summary-card > span {
+    color: #778696;
+    font-size: 12px;
+}
+
+.audit-summary-card h2 {
+    margin: 15px 0 7px;
+    color: #142C45;
+    font-size: 28px;
+}
+
+.audit-summary-card p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   FILTER AUDIT LOG
+========================================== */
+
+/* Kartu filter aktivitas */
+.audit-filter-card {
+    margin-bottom: 18px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+.audit-filter-heading {
+    margin-bottom: 20px;
+}
+
+.audit-filter-heading h2 {
+    margin: 0 0 7px;
+    color: #142C45;
+    font-size: 17px;
+}
+
+.audit-filter-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Susunan input filter */
+.audit-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.audit-filter-group {
+    display: flex;
+    min-width: 170px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.audit-filter-group label {
+    color: #253548;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Input dan pilihan filter */
+.audit-filter-group input,
+.audit-filter-group select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #253548;
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.audit-filter-form .btn-primary,
+.audit-filter-form .btn-secondary {
+    min-height: 43px;
+    padding: 11px 16px;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* Periode yang sedang dilihat */
+.audit-period {
+    margin: 0 0 18px;
+    color: #778696;
+    font-size: 11px;
+}
+
+.audit-period strong {
+    color: #142C45;
+}
+
+/* ==========================================
+   TABEL AUDIT LOG
+========================================== */
+
+/* Kartu daftar aktivitas */
+.audit-table-section {
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul daftar aktivitas */
+.audit-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.audit-table-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.audit-table-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Jumlah catatan */
+.audit-total-label {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Lebar minimum tabel */
+.audit-table {
+    min-width: 1000px;
+}
+
+/* Isi tabel */
+.audit-table th,
+.audit-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Username di bawah nama pengguna */
+.audit-username {
+    display: block;
+    margin-top: 5px;
+    color: #8995A2;
+    font-size: 10px;
+}
+
+/* ==========================================
+   LABEL ROLE PENGGUNA
+========================================== */
+
+.audit-role {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Role admin */
+.audit-role-admin {
+    background: #E8EDF8;
+    color: #405A9A;
+}
+
+/* Role petugas */
+.audit-role-petugas {
+    background: #FFF1DD;
+    color: #A86A13;
+}
+
+/* Role penyewa */
+.audit-role-penyewa {
+    background: #EAF6F5;
+    color: #168C85;
+}
+
+/* Jika akun tidak tersedia */
+.audit-unknown-role {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+/* Nama aktivitas */
+.audit-action {
+    color: #253548;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Kode booking terkait */
+.audit-booking-code {
+    color: #142C45;
+    font-size: 10px;
+}
+
+/* ==========================================
+   INFORMASI AUDIT LOG
+========================================== */
+
+.audit-information {
+    margin-top: 20px;
+    padding: 17px 19px;
+    border: 1px solid #E4ECEF;
+    border-radius: 9px;
+    background: #F7F9FA;
+}
+
+.audit-information strong {
+    color: #142C45;
+    font-size: 12px;
+}
+
+.audit-information p {
+    margin: 8px 0 0;
+    color: #778696;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   RESPONSIVE AUDIT LOG
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .audit-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .audit-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .audit-filter-group {
+        min-width: 0;
+    }
+
+    .audit-filter-form .btn-primary,
+    .audit-filter-form .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .audit-table-section {
+        padding: 17px;
+    }
+
+    .audit-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+
+
+/*================================  PENYEWA ============================================
+
+/* ==========================================
+   LAYOUT PENYEWA COURTIFY
+========================================== */
+
+/* Pengaturan dasar halaman penyewa */
+.tenant-body {
+    margin: 0;
+    background: #F4F7F8;
+    color: #253548;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Membungkus sidebar dan konten utama */
+.tenant-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR PENYEWA
+========================================== */
+
+/* Sidebar tetap berada di kiri layar */
+.tenant-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #142C45;
+    color: #FFFFFF;
+}
+
+/* Identitas aplikasi pada sidebar */
+.tenant-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.tenant-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.tenant-brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.tenant-brand span {
+    display: block;
+    margin-top: 4px;
+    color: #A7E8DF;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Informasi akun penyewa */
+.tenant-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Avatar penyewa */
+.tenant-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tenant-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.tenant-profile span {
+    display: block;
+    margin-top: 5px;
+    color: #A7E8DF;
+    font-size: 11px;
+}
+
+/* Navigasi sidebar penyewa */
+.tenant-navigation {
+    padding-top: 28px;
+}
+
+.tenant-nav-heading {
+    margin: 0 8px 15px;
+    color: #9AABBA;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* Tampilan setiap menu navigasi */
+.tenant-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    color: #DCE5ED;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.tenant-nav-number {
+    color: #8FA4B6;
+    font-size: 10px;
+}
+
+/* Menandai menu yang sedang dibuka */
+.tenant-nav-link.active {
+    background: #168C85;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.tenant-nav-link.active .tenant-nav-number {
+    color: #FFFFFF;
+}
+
+/* Tombol logout dan copyright */
+.tenant-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.tenant-logout {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    color: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tenant-logout:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.tenant-sidebar-footer p {
+    margin-top: 20px;
+    color: #9AABBA;
+    font-size: 10px;
+}
+
+/* ==========================================
+   KONTEN JADWAL PENYEWA
+========================================== */
+
+/* Area utama dengan ruang khusus sidebar */
+.tenant-main {
+    flex: 0 0 calc(100% - 250px);
+    width: calc(100% - 250px);
+    min-width: 0;
+    margin-left: 250px;
+    padding: 38px;
+    box-sizing: border-box;
+}
+
+/* Pembungkus halaman jadwal */
+.tenant-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header halaman */
+.tenant-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tenant-label {
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tenant-topbar h1 {
+    margin: 9px 0;
+    color: #142C45;
+    font-size: 30px;
+}
+
+.tenant-topbar p {
+    margin: 0;
+    color: #778696;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Informasi tanggal di bagian header */
+.tenant-date-info {
+    padding: 13px 18px;
+    background: #FFFFFF;
+    border: 1px solid #E5EBEF;
+    border-radius: 9px;
+    text-align: right;
+}
+
+.tenant-date-info span {
+    display: block;
+    margin-bottom: 5px;
+    color: #778696;
+    font-size: 11px;
+}
+
+.tenant-date-info strong {
+    color: #142C45;
+    font-size: 13px;
+}
+
+/* ==========================================
+   FILTER TANGGAL
+========================================== */
+
+/* Panel pemilihan tanggal */
+.date-filter-card {
+    margin-bottom: 22px;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+.date-filter-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.date-filter-info label {
+    color: #142C45;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.date-filter-info p {
+    margin: 6px 0 0;
+    color: #8995A2;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Input tanggal dan tombol pencarian */
+.date-filter-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-filter-control input {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    color: #253548;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* Tombol menampilkan jadwal */
+.tenant-button {
+    min-height: 43px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tenant-button:hover {
+    background: #11766F;
+}
+
+/* ==========================================
+   KETERANGAN STATUS SLOT
+========================================== */
+
+/* Menyusun keterangan warna jadwal */
+.schedule-legend {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 26px;
+}
+
+.schedule-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #68798B;
+    font-size: 11px;
+}
+
+/* Lingkaran penanda status */
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-available {
+    background: #168C85;
+}
+
+.legend-occupied {
+    background: #D96A70;
+}
+
+/* ==========================================
+   DAFTAR KARTU LAPANGAN
+========================================== */
+
+/* Header bagian pilihan lapangan */
+.schedule-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.schedule-section-heading h2 {
+    margin: 0 0 7px;
+    color: #142C45;
+    font-size: 19px;
+}
+
+.schedule-section-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+}
+
+/* Informasi jumlah lapangan */
+.schedule-total {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Susunan kartu lapangan */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Kartu masing-masing lapangan */
+.schedule-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Area foto lapangan */
+.schedule-image {
+    width: 100%;
+    height: 165px;
+    overflow: hidden;
+    background: #E8EDF0;
+}
+
+.schedule-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tampilan ketika gambar belum tersedia */
+.schedule-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #142C45;
+    color: #A7E8DF;
+}
+
+.schedule-image-placeholder span {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.schedule-image-placeholder small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Informasi di dalam kartu lapangan */
+.schedule-card-body {
+    padding: 20px;
+}
+
+.schedule-category {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.schedule-court-info h3 {
+    margin: 0 0 10px;
+    color: #142C45;
+    font-size: 17px;
+}
+
+.schedule-court-info p {
+    margin: 5px 0;
+    color: #778696;
+    font-size: 11px;
+}
+
+/* ==========================================
+   SLOT WAKTU
+========================================== */
+
+/* Bagian daftar waktu */
+.schedule-slot-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #EDF0F2;
+}
+
+.schedule-slot-section h4 {
+    margin: 0 0 13px;
+    color: #253548;
+    font-size: 12px;
+}
+
+/* Susunan slot waktu */
+.schedule-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+/* Tampilan dasar setiap slot */
+.schedule-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 5px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-align: center;
+}
+
+/* Jam mulai dan selesai */
+.slot-time {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Label tersedia atau terisi */
+.schedule-slot strong {
+    font-size: 9px;
+}
+
+/* Slot yang masih tersedia */
+.slot-available {
+    background: #EAF6F2;
+    border-color: #CDEBE0;
+    color: #247A59;
+}
+
+/* Slot yang sudah terisi */
+.slot-occupied {
+    background: #FFF0F0;
+    border-color: #F3D4D6;
+    color: #C34B51;
+}
+
+/* Pesan ketika tidak ada lapangan aktif */
+.schedule-empty {
+    padding: 55px 20px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.schedule-empty h3 {
+    color: #142C45;
+    font-size: 17px;
+}
+
+.schedule-empty p {
+    color: #8995A2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   RESPONSIVE PENYEWA
+========================================== */
+
+@media (max-width: 1000px) {
+
+    /* Kartu lapangan menjadi satu kolom */
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    /* Menyesuaikan lebar sidebar */
+    .tenant-sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 12px;
+    }
+
+    /* Menyesuaikan area konten */
+    .tenant-main {
+        flex: 0 0 calc(100% - 190px);
+        width: calc(100% - 190px);
+        margin-left: 190px;
+        padding: 22px 15px;
+    }
+
+    .tenant-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Menyusun form tanggal secara vertikal */
+    .date-filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .date-filter-control {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-filter-control input,
+    .tenant-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Menjaga kartu lapangan tetap nyaman dibaca */
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+/* Membuat slot tersedia dapat diklik */
+a.schedule-slot {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+/* Memberikan efek ketika slot tersedia disentuh */
+a.schedule-slot:hover {
+    background: #D5EFE6;
+    transform: translateY(-2px);
+}
+
+/* Memberikan tanda ketika slot dipilih menggunakan keyboard */
+a.schedule-slot:focus-visible {
+    outline: 2px solid #168C85;
+    outline-offset: 3px;
+}
+
+/* Tampilan slot yang waktunya sudah berlalu */
+.slot-past {
+    background: #F0F2F4;
+    border-color: #E2E6EA;
+    color: #8995A2;
+}
+
+
+
+/* ==========================================
+   PERAPIAN HALAMAN BOOKING PENYEWA
+========================================== */
+
+/* Kartu informasi lapangan */
+.booking-summary,
+.booking-form-card {
+    margin-bottom: 22px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul informasi lapangan */
+.booking-summary-heading {
+    margin-bottom: 20px;
+}
+
+.booking-summary-heading h2 {
+    margin: 9px 0;
+    color: #142C45;
+    font-size: 22px;
+}
+
+.booking-summary-heading p {
+    color: #778696;
+    font-size: 12px;
+}
+
+/* Foto lapangan */
+.booking-court-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* Tampilan pengganti jika foto belum tersedia */
+.booking-image-placeholder {
+    width: 100%;
+    max-width: 420px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #142C45;
+    color: #A7E8DF;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Informasi lapangan dalam empat kolom */
+.booking-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.booking-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.booking-detail-grid span {
+    color: #8995A2;
+    font-size: 11px;
+}
+
+.booking-detail-grid strong {
+    color: #142C45;
+    font-size: 12px;
+}
+
+/* Form pemilihan waktu */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.booking-time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Kotak informasi tanggal dan jam mulai */
+.booking-readonly {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    background: #F4F7F8;
+    color: #142C45;
+    font-size: 12px;
+}
+
+/* Ringkasan estimasi biaya */
+.booking-price-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #CDEBE0;
+    border-radius: 10px;
+    background: #EAF6F2;
+}
+
+.booking-price-box > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.booking-price-box span {
+    color: #54766D;
+    font-size: 11px;
+}
+
+.booking-price-box strong {
+    color: #142C45;
+    font-size: 16px;
+}
+
+.booking-price-box .booking-total {
+    text-align: right;
+}
+
+.booking-price-box .booking-total strong {
+    color: #168C85;
+    font-size: 23px;
+}
+
+.booking-price-box small {
+    width: 100%;
+    color: #71877F;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Tombol tindakan booking */
+.booking-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.booking-actions .tenant-button {
+    min-height: 43px;
+    padding: 11px 22px;
+}
+
+/* Penyesuaian untuk layar kecil */
+@media (max-width: 900px) {
+    .booking-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-time-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .booking-summary,
+    .booking-form-card {
+        padding: 18px;
+    }
+
+    .booking-price-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booking-price-box .booking-total {
+        text-align: left;
+    }
+
+    .booking-actions {
+        flex-direction: column;
+    }
+}
+
+
+
+
+/* ==========================================
+   RIWAYAT BOOKING PENYEWA
+========================================== */
+
+/* Susunan tiga kartu ringkasan booking */
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+/* Tampilan kartu ringkasan */
+.history-summary > div {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+.history-summary span {
+    color: #778696;
+    font-size: 12px;
+}
+
+.history-summary h2 {
+    margin: 12px 0 0;
+    color: #142C45;
+    font-size: 27px;
+}
+
+/* Panel daftar booking */
+.history-card {
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul panel riwayat */
+.history-heading {
+    margin-bottom: 22px;
+}
+
+.history-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.history-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+}
+
+/* Menentukan lebar minimum tabel riwayat */
+.history-table {
+    min-width: 1050px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 16px 12px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Label status booking */
+.booking-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Status menunggu pembayaran */
+.status-menunggu_pembayaran {
+    background: #FFF3DF;
+    color: #A86A13;
+}
+
+/* Status pembayaran sudah dikonfirmasi */
+.status-dibayar {
+    background: #EAF6F5;
+    color: #168C85;
+}
+
+/* Status booking selesai */
+.status-selesai {
+    background: #E7EDF8;
+    color: #405A9A;
+}
+
+/* Status booking dibatalkan */
+.status-dibatalkan {
+    background: #FCEBEC;
+    color: #C34B51;
+}
+
+/* ==========================================
+   DETAIL DAN BUKTI BOOKING
+========================================== */
+
+/* Kartu bukti pemesanan */
+.booking-receipt {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Bagian kepala bukti booking */
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.receipt-header h2 {
+    margin: 10px 0;
+    color: #142C45;
+    font-size: 22px;
+}
+
+.receipt-header p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Kode transaksi */
+.receipt-code {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: right;
+}
+
+.receipt-code span {
+    color: #8995A2;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.receipt-code strong {
+    color: #168C85;
+    font-size: 13px;
+}
+
+/* Garis pemisah bukti booking */
+.receipt-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: #E8EDF0;
+}
+
+/* Bagian informasi bukti booking */
+.receipt-section h3 {
+    margin: 0 0 20px;
+    color: #142C45;
+    font-size: 15px;
+}
+
+/* Susunan detail bukti booking */
+.receipt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.receipt-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.receipt-grid span,
+.receipt-payment span {
+    color: #8995A2;
+    font-size: 11px;
+}
+
+.receipt-grid strong {
+    color: #253548;
+    font-size: 12px;
+}
+
+/* Bagian total pembayaran */
+.receipt-payment {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.receipt-payment > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.receipt-total {
+    color: #168C85;
+    font-size: 23px;
+}
+
+/* Catatan pada bukti transaksi */
+.receipt-note {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px dashed #DCE4E9;
+    color: #8995A2;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* Tombol cetak dan pembatalan */
+.receipt-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.receipt-actions form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================
+   CETAK BUKTI BOOKING
+========================================== */
+
+/* Mengatur halaman agar rapi ketika dicetak */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    /* Menyembunyikan sidebar dan tombol ketika dicetak */
+    .tenant-sidebar,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Menggunakan lebar penuh untuk bukti booking */
+    .tenant-main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .tenant-dashboard {
+        max-width: 100%;
+    }
+
+    /* Menghilangkan warna latar halaman */
+    .tenant-body,
+    .tenant-wrapper {
+        background: #FFFFFF !important;
+    }
+
+    /* Memastikan kartu bukti tercetak utuh */
+    .booking-receipt {
+        max-width: 100%;
+        border: 1px solid #DCE4E9;
+        box-shadow: none;
+        padding: 25px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE RIWAYAT BOOKING
+========================================== */
+
+@media (max-width: 900px) {
+    .history-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .history-card {
+        padding: 15px;
+    }
+
+    .history-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-receipt {
+        padding: 20px;
+    }
+
+    .receipt-header {
+        flex-direction: column;
+    }
+
+    .receipt-code {
+        text-align: left;
+    }
+
+    .receipt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-payment {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .receipt-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================
+   DASHBOARD PENYEWA COURTIFY
+========================================== */
+
+/* Susunan kartu ringkasan */
+.tenant-dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+/* Kartu ringkasan */
+.tenant-summary-card {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 11px;
+}
+
+.tenant-summary-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #778696;
+    font-size: 11px;
+}
+
+/* Ikon kartu */
+.tenant-summary-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Angka statistik */
+.tenant-summary-card h2 {
+    margin: 19px 0 7px;
+    color: #142C45;
+    font-size: 29px;
+}
+
+/* Keterangan kartu */
+.tenant-summary-card p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   BANNER DASHBOARD PENYEWA
+========================================== */
+
+.tenant-booking-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    min-height: 185px;
+    margin-bottom: 25px;
+    padding: 32px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #142C45;
+    color: #FFFFFF;
+}
+
+.tenant-booking-banner > div:first-child {
+    max-width: 570px;
+}
+
+.tenant-booking-banner > div:first-child > span {
+    color: #A7E8DF;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tenant-booking-banner h2 {
+    margin: 12px 0;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.tenant-booking-banner p {
+    margin: 0 0 20px;
+    color: #D0DBE5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Tombol menuju jadwal lapangan */
+.tenant-banner-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 17px;
+    border-radius: 7px;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tenant-banner-button:hover {
+    background: #117C76;
+}
+
+/* Dekorasi nama aplikasi */
+.tenant-banner-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #A7E8DF;
+}
+
+.tenant-banner-decoration strong {
+    font-size: 29px;
+    letter-spacing: 3px;
+}
+
+.tenant-banner-decoration small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   RIWAYAT BOOKING DASHBOARD
+========================================== */
+
+.tenant-history-section {
+    margin-bottom: 25px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul bagian riwayat */
+.tenant-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.tenant-section-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.tenant-section-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Link menuju riwayat lengkap */
+.tenant-view-all {
+    flex-shrink: 0;
+    color: #168C85;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tenant-view-all:hover {
+    text-decoration: underline;
+}
+
+/* Tabel booking terbaru */
+.tenant-history-table {
+    min-width: 950px;
+}
+
+.tenant-history-table th,
+.tenant-history-table td {
+    padding: 15px 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   INFORMASI DASHBOARD PENYEWA
+========================================== */
+
+.tenant-dashboard-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 27px;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.tenant-dashboard-information > div:first-child {
+    max-width: 600px;
+}
+
+.tenant-dashboard-information > div:first-child > span {
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.tenant-dashboard-information h2 {
+    margin: 10px 0;
+    color: #142C45;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.tenant-dashboard-information p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Identitas COURTIFY pada bagian informasi */
+.tenant-information-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #168C85;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tenant-information-brand small {
+    margin-top: 5px;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   RESPONSIVE DASHBOARD PENYEWA
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .tenant-dashboard-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .tenant-dashboard-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .tenant-booking-banner,
+    .tenant-dashboard-information {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tenant-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tenant-history-section {
+        padding: 17px;
+    }
+
+}
+
+
+/* ==========================================
+   PROFIL PENYEWA COURTIFY
+========================================== */
+
+/* Kartu identitas penyewa */
+.tenant-profile-overview {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 23px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Avatar pengguna */
+.tenant-profile-avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Identitas akun */
+.tenant-profile-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.tenant-profile-identity > span {
+    color: #168C85;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.tenant-profile-identity h2 {
+    margin: 6px 0;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.tenant-profile-identity p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Label role pengguna */
+.tenant-profile-role {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Kartu form profil */
+.tenant-profile-card {
+    padding: 27px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul form profil */
+.tenant-profile-heading {
+    margin-bottom: 25px;
+}
+
+.tenant-profile-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 19px;
+}
+
+.tenant-profile-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Susunan form */
+.tenant-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+/* Label dan input */
+.tenant-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tenant-profile-field label {
+    color: #253548;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tenant-profile-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #253548;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* Efek fokus input */
+.tenant-profile-field input:focus {
+    outline: none;
+    border-color: #168C85;
+    box-shadow: 0 0 0 3px rgba(22, 140, 133, 0.09);
+}
+
+/* Input role yang hanya dapat dibaca */
+.tenant-profile-field input:read-only {
+    background: #F2F5F7;
+    color: #778696;
+    cursor: not-allowed;
+}
+
+/* Petunjuk di bawah input */
+.tenant-profile-field small {
+    color: #8995A2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Judul bagian ubah password */
+.tenant-password-heading {
+    margin-top: 8px;
+    padding-top: 22px;
+    border-top: 1px solid #E8EDF0;
+}
+
+.tenant-password-heading h3 {
+    margin: 0 0 7px;
+    color: #142C45;
+    font-size: 15px;
+}
+
+.tenant-password-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* Tombol simpan dan batal */
+.tenant-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 11px;
+    margin-top: 10px;
+}
+
+.tenant-profile-actions .btn-secondary,
+.tenant-profile-actions .tenant-button {
+    min-height: 43px;
+    padding: 11px 19px;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* ==========================================
+   RESPONSIVE PROFIL PENYEWA
+========================================== */
+
+@media (max-width: 650px) {
+
+    .tenant-profile-overview {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 19px;
+    }
+
+    .tenant-profile-card {
+        padding: 19px;
+    }
+
+    .tenant-profile-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .tenant-profile-actions .btn-secondary,
+    .tenant-profile-actions .tenant-button {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+
+
+/*======================= PETUGAS =============================
+
+/* ==========================================
+   LAYOUT PETUGAS COURTIFY
+========================================== */
+
+/* Pengaturan dasar halaman petugas */
+.staff-body {
+    margin: 0;
+    background: #F4F7F8;
+    color: #253548;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.staff-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR PETUGAS
+========================================== */
+
+/* Sidebar tetap berada di sisi kiri layar */
+.staff-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #142C45;
+    color: #FFFFFF;
+}
+
+/* Identitas aplikasi pada sidebar */
+.staff-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.staff-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.staff-brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.staff-brand span {
+    display: block;
+    margin-top: 4px;
+    color: #A7E8DF;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Informasi akun petugas */
+.staff-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.staff-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #168C85;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.staff-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.staff-profile span {
+    display: block;
+    margin-top: 5px;
+    color: #A7E8DF;
+    font-size: 11px;
+}
+
+/* Menu navigasi petugas */
+.staff-navigation {
+    padding-top: 28px;
+}
+
+.staff-nav-heading {
+    margin: 0 8px 15px;
+    color: #9AABBA;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* Tampilan setiap menu */
+.staff-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    color: #DCE5ED;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Nomor navigasi */
+.staff-nav-link > span {
+    color: #8FA4B6;
+    font-size: 10px;
+}
+
+/* Menu yang sedang dibuka */
+.staff-nav-link.active {
+    background: #168C85;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.staff-nav-link.active > span {
+    color: #FFFFFF;
+}
+
+/* Menu yang belum tersedia */
+.staff-nav-disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Tombol keluar pada bagian bawah sidebar */
+.staff-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.staff-logout {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    background: transparent;
+    color: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+}
+
+.staff-logout:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.staff-sidebar-footer p {
+    margin-top: 20px;
+    color: #9AABBA;
+    font-size: 10px;
+}
+
+/* ==========================================
+   KONTEN DASHBOARD PETUGAS
+========================================== */
+
+/* Area utama setelah sidebar */
+.staff-main {
+    flex: 0 0 calc(100% - 250px);
+    width: calc(100% - 250px);
+    min-width: 0;
+    margin-left: 250px;
+    padding: 38px;
+    box-sizing: border-box;
+}
+
+/* Pembungkus dashboard */
+.staff-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header dashboard */
+.staff-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.staff-label {
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.staff-topbar h1 {
+    margin: 9px 0;
+    color: #142C45;
+    font-size: 30px;
+}
+
+.staff-topbar p {
+    margin: 0;
+    color: #778696;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Informasi tanggal */
+.staff-date {
+    padding: 13px 18px;
+    background: #FFFFFF;
+    border: 1px solid #E5EBEF;
+    border-radius: 9px;
+    text-align: right;
+}
+
+.staff-date span {
+    display: block;
+    margin-bottom: 5px;
+    color: #778696;
+    font-size: 11px;
+}
+
+.staff-date strong {
+    color: #142C45;
+    font-size: 13px;
+}
+
+/* ==========================================
+   KARTU STATISTIK PETUGAS
+========================================== */
+
+/* Susunan empat kartu statistik */
+.staff-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+/* Tampilan kartu */
+.staff-stat-card {
+    padding: 23px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Header kartu dan ikon */
+.staff-stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #718092;
+    font-size: 12px;
+}
+
+/* Ikon setiap kartu */
+.staff-stat-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EAF6F5;
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Angka statistik */
+.staff-stat-card h2 {
+    margin: 21px 0 7px;
+    color: #142C45;
+    font-size: 29px;
+}
+
+/* Keterangan kartu */
+.staff-stat-card p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* ==========================================
+   TABEL BOOKING TERBARU
+========================================== */
+
+/* Panel daftar booking */
+.staff-booking-section {
+    margin-bottom: 25px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul tabel */
+.staff-section-heading {
+    margin-bottom: 22px;
+}
+
+.staff-section-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 18px;
+}
+
+.staff-section-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+}
+
+/* Lebar minimum tabel petugas */
+.staff-table {
+    min-width: 1000px;
+}
+
+/* Merapikan isi tabel */
+.staff-table th,
+.staff-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   PANEL INFORMASI PETUGAS
+========================================== */
+
+/* Bagian sambutan dashboard */
+.staff-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    min-height: 170px;
+    padding: 32px;
+    overflow: hidden;
+    background: #142C45;
+    border-radius: 14px;
+    color: #FFFFFF;
+}
+
+.staff-information > div:first-child {
+    max-width: 570px;
+}
+
+.staff-information h2 {
+    margin: 13px 0;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.staff-information p {
+    margin: 0;
+    color: #D0DBE5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Dekorasi COURTIFY */
+.staff-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #A7E8DF;
+}
+
+.staff-decoration span {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.staff-decoration small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   RESPONSIVE PETUGAS
+========================================== */
+
+/* Penyesuaian untuk layar tablet */
+@media (max-width: 1000px) {
+    .staff-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Penyesuaian untuk layar kecil */
+@media (max-width: 650px) {
+    .staff-sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 12px;
+    }
+
+    .staff-main {
+        flex: 0 0 calc(100% - 190px);
+        width: calc(100% - 190px);
+        margin-left: 190px;
+        padding: 22px 15px;
+    }
+
+    .staff-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .staff-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-information {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+
+/* ==========================================
+   HALAMAN KELOLA BOOKING PETUGAS
+========================================== */
+
+/* Filter status pada halaman booking */
+.booking-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.booking-filter label {
+    color: #253548;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.booking-filter select {
+    min-width: 190px;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #253548;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* ==========================================
+   TABEL BOOKING PETUGAS
+========================================== */
+
+/* Menjaga tabel dapat digeser secara horizontal */
+.staff-table {
+    min-width: 1200px;
+}
+
+/* Mengatur lebar kolom Aksi */
+.staff-table th:last-child {
+    width: 230px;
+    text-align: center;
+}
+
+.staff-table td.action-cell {
+    width: 230px;
+    min-width: 230px;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   TOMBOL AKSI BOOKING
+========================================== */
+
+/* Menyusun tombol secara horizontal dan simetris */
+.staff-action-buttons {
+    display: grid;
+    grid-template-columns: 82px 82px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mengatur form agar tidak mengubah susunan tombol */
+.staff-action-buttons form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Tombol konfirmasi pembayaran */
+.staff-action-buttons .btn-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    min-width: 82px;
+    height: 36px;
+
+    padding: 0 5px;
+    margin: 0;
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #EAF6F5 !important;
+    color: #168C85 !important;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Efek hover tombol konfirmasi */
+.staff-action-buttons .btn-confirm:hover {
+    background: #D5EFE6 !important;
+}
+
+/* Tombol pembatalan booking */
+.staff-action-buttons .btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    min-width: 82px;
+    height: 36px;
+
+    padding: 0 5px;
+    margin: 0;
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #FCEBEC !important;
+    color: #C34B51 !important;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Efek hover tombol pembatalan */
+.staff-action-buttons .btn-delete:hover {
+    background: #F8DCDD !important;
+}
+
+/* Tulisan ketika tidak ada tindakan */
+.staff-action-buttons .no-action {
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-self: center;
+
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .booking-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .booking-filter select,
+    .booking-filter button,
+    .booking-filter a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+
+/* ==========================================
+   FORM BUAT BOOKING PETUGAS
+========================================== */
+
+/* Kartu utama form booking */
+.staff-booking-card {
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Judul form */
+.staff-form-heading {
+    margin-bottom: 25px;
+}
+
+.staff-form-heading h2 {
+    margin: 0 0 8px;
+    color: #142C45;
+    font-size: 19px;
+}
+
+.staff-form-heading p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Kelompok input */
+.staff-booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+/* Label dan input */
+.staff-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.staff-form-group label {
+    color: #253548;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Input dan pilihan */
+.staff-form-group input,
+.staff-form-group select {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #253548;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* Efek ketika input dipilih */
+.staff-form-group input:focus,
+.staff-form-group select:focus {
+    outline: none;
+    border-color: #168C85;
+    box-shadow: 0 0 0 3px rgba(22, 140, 133, 0.09);
+}
+
+/* Input yang belum aktif */
+.staff-form-group select:disabled {
+    background: #F0F2F4;
+    cursor: not-allowed;
+}
+
+/* Informasi singkat lapangan */
+.staff-selected-court {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    padding: 18px;
+    border: 1px solid #E4ECEF;
+    border-radius: 9px;
+    background: #F7F9FA;
+}
+
+.staff-selected-court > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.staff-selected-court span {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+.staff-selected-court strong {
+    color: #142C45;
+    font-size: 12px;
+}
+
+/* Pilihan jam mulai dan jam selesai */
+.staff-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Keterangan jadwal */
+.staff-booking-note {
+    padding: 16px;
+    border: 1px solid #DCE9F1;
+    border-radius: 9px;
+    background: #F2F7FA;
+}
+
+.staff-booking-note strong {
+    color: #142C45;
+    font-size: 12px;
+}
+
+.staff-booking-note p {
+    margin: 7px 0 0;
+    color: #778696;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Ringkasan biaya booking */
+.staff-price-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 21px;
+
+    border: 1px solid #CDEBE0;
+    border-radius: 10px;
+    background: #EAF6F2;
+}
+
+.staff-price-box > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.staff-price-box span {
+    color: #54766D;
+    font-size: 11px;
+}
+
+.staff-price-box strong {
+    color: #142C45;
+    font-size: 16px;
+}
+
+.staff-price-total {
+    text-align: right;
+}
+
+.staff-price-total strong {
+    color: #168C85;
+    font-size: 24px;
+}
+
+.staff-price-box small {
+    width: 100%;
+    color: #71877F;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Tombol tindakan form */
+.staff-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.staff-form-actions .btn-primary,
+.staff-form-actions .btn-secondary {
+    min-height: 44px;
+    padding: 12px 21px;
+}
+
+/* Menampilkan tombol nonaktif jika data belum lengkap */
+.staff-form-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Penyesuaian pada layar tablet */
+@media (max-width: 900px) {
+    .staff-selected-court {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Penyesuaian pada layar kecil */
+@media (max-width: 650px) {
+    .staff-booking-card {
+        padding: 18px;
+    }
+
+    .staff-time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-selected-court {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-price-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .staff-price-total {
+        text-align: left;
+    }
+
+    .staff-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .staff-form-actions .btn-primary,
+    .staff-form-actions .btn-secondary {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================
+   JADWAL LAPANGAN PETUGAS
+========================================== */
+
+/* Kartu filter tanggal */
+.staff-schedule-filter {
+    margin-bottom: 22px;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+.staff-schedule-filter form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.staff-filter-info label {
+    color: #142C45;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.staff-filter-info p {
+    margin: 6px 0 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+.staff-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.staff-filter-controls input {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #DCE4E9;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #253548;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.staff-filter-controls .tenant-button {
+    min-height: 43px;
+}
+
+/* ==========================================
+   RINGKASAN JADWAL
+========================================== */
+
+/* Tiga kartu ringkasan */
+.staff-schedule-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.staff-schedule-summary article {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 11px;
+}
+
+.staff-schedule-summary span {
+    color: #778696;
+    font-size: 12px;
+}
+
+.staff-schedule-summary h2 {
+    margin: 13px 0 6px;
+    color: #142C45;
+    font-size: 28px;
+}
+
+.staff-schedule-summary p {
+    margin: 0;
+    color: #8995A2;
+    font-size: 11px;
+}
+
+/* ==========================================
+   KETERANGAN STATUS SLOT
+========================================== */
+
+/* Susunan legenda warna */
+.staff-schedule-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-bottom: 25px;
+}
+
+.staff-schedule-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #68798B;
+    font-size: 11px;
+}
+
+/* Lingkaran penanda status */
+.staff-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.staff-legend-dot.available {
+    background: #168C85;
+}
+
+.staff-legend-dot.occupied {
+    background: #D96A70;
+}
+
+.staff-legend-dot.passed {
+    background: #AEB8C2;
+}
+
+/* ==========================================
+   KARTU LAPANGAN PETUGAS
+========================================== */
+
+/* Bagian utama jadwal */
+.staff-schedule-section {
+    margin-bottom: 25px;
+}
+
+/* Susunan kartu lapangan */
+.staff-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Kartu setiap lapangan */
+.staff-schedule-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF0;
+    border-radius: 12px;
+}
+
+/* Foto lapangan */
+.staff-schedule-image {
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    background: #E8EDF0;
+}
+
+.staff-schedule-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gambar pengganti */
+.staff-image-placeholder {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #142C45;
+    color: #A7E8DF;
+}
+
+.staff-image-placeholder span {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.staff-image-placeholder small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Isi kartu lapangan */
+.staff-schedule-body {
+    padding: 20px;
+}
+
+/* Nama lapangan dan status aktif */
+.staff-court-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.staff-court-category {
+    color: #168C85;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.staff-court-heading h3 {
+    margin: 8px 0 0;
+    color: #142C45;
+    font-size: 17px;
+}
+
+.staff-court-status {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #E6F5EF;
+    color: #247A59;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Informasi jam operasional */
+.staff-court-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #EDF0F2;
+}
+
+.staff-court-information > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.staff-court-information span {
+    color: #8995A2;
+    font-size: 10px;
+}
+
+.staff-court-information strong {
+    color: #253548;
+    font-size: 12px;
+}
+
+/* Ringkasan slot tersedia, terisi, dan lewat */
+.staff-slot-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 17px 0;
+}
+
+.staff-slot-summary span {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #F4F7F8;
+    color: #68798B;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   SLOT WAKTU PETUGAS
+========================================== */
+
+/* Judul bagian slot */
+.staff-time-section {
+    margin-top: 8px;
+}
+
+.staff-time-section h4 {
+    margin: 0 0 13px;
+    color: #142C45;
+    font-size: 12px;
+}
+
+/* Susunan slot waktu */
+.staff-time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+/* Tampilan dasar slot */
+.staff-time-slot {
+    display: flex;
+    min-width: 0;
+    min-height: 65px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 5px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-align: center;
+}
+
+/* Waktu mulai dan selesai */
+.staff-time-slot > span {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Label status slot */
+.staff-time-slot strong {
+    font-size: 10px;
+}
+
+/* Nama penyewa di slot terisi */
+.staff-time-slot small {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Slot masih tersedia */
+.staff-slot-tersedia {
+    border-color: #CDEBE0;
+    background: #EAF6F2;
+    color: #247A59;
+}
+
+/* Slot sudah terisi booking */
+.staff-slot-terisi {
+    border-color: #F3D4D6;
+    background: #FFF0F0;
+    color: #C34B51;
+}
+
+/* Slot yang waktu mulainya sudah lewat */
+.staff-slot-lewat {
+    border-color: #E2E6EA;
+    background: #F0F2F4;
+    color: #8995A2;
+}
+
+/* ==========================================
+   RESPONSIVE JADWAL PETUGAS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .staff-schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .staff-schedule-filter form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .staff-filter-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .staff-filter-controls input,
+    .staff-filter-controls button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .staff-schedule-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-schedule-body {
+        padding: 16px;
+    }
+
+    .staff-time-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
